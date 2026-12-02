@@ -1,0 +1,105 @@
+:root {
+  --sky: #8DB8F5;
+  --teal: #0B4F4A;
+  --sand: #F6EDD6;
+  --gold: #F2B632;
+  --ink: #0E1F1E;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Cairo', system-ui, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.7;
+}
+h1, h2, h3 { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-weight: 700; line-height: 1.2; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.top {
+  position: absolute; inset: 0 0 auto 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px clamp(16px, 5vw, 64px);
+}
+.brand { font-family: 'Reem Kufi', sans-serif; font-size: 1.35rem; font-weight: 700; text-decoration: none; direction: ltr; }
+.top nav { display: flex; gap: 22px; }
+.top nav a { text-decoration: none; font-weight: 600; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  background: var(--gold); color: var(--ink);
+  font: 700 1.05rem 'Cairo', sans-serif;
+  padding: 12px 30px; border-radius: 999px; text-decoration: none;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.hero {
+  min-height: 100svh; background: var(--sky);
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 32px;
+  padding: 96px clamp(16px, 6vw, 96px) 48px;
+}
+.hero-text h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); margin-bottom: 16px; }
+.hero-text p { font-size: 1.2rem; max-width: 30ch; margin: 0 0 28px; }
+.arch {
+  justify-self: center; width: min(100%, 420px); aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 28px 28px; overflow: hidden;
+  border: 6px solid var(--sand); background: var(--sand);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.video { padding: clamp(48px, 8vw, 96px) clamp(16px, 6vw, 96px); text-align: center; }
+.video-title { font-size: clamp(4rem, 18vw, 11rem); letter-spacing: .04em; margin-bottom: 28px; }
+.gallery { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.media { margin: 0; width: min(100%, 360px); }
+.media video, .media img {
+  width: 100%; display: block; border-radius: 22px; background: var(--ink);
+  max-height: 78svh; object-fit: contain;
+}
+.media figcaption { margin-top: 10px; font-weight: 600; }
+
+.game {
+  background: var(--teal); color: var(--sand);
+  padding: clamp(48px, 8vw, 96px) 16px; text-align: center;
+}
+.game h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 8px; }
+.game-sub { margin: 0 0 28px; opacity: .85; }
+
+.runner { display: flex; justify-content: center; }
+.runner-stage {
+  position: relative; width: min(100%, 420px); aspect-ratio: 2 / 3;
+  border-radius: 24px; overflow: hidden; background: #24363A;
+  box-shadow: 0 0 0 4px var(--gold);
+}
+.runner-stage canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.hud {
+  position: absolute; inset: 12px 12px auto 12px;
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  font-weight: 700; color: var(--ink); pointer-events: none;
+}
+.hud span, .hud .mute {
+  background: rgba(246, 237, 214, .92); padding: 2px 12px; border-radius: 999px; font-size: .95rem;
+}
+.hud .mute { border: 0; cursor: pointer; pointer-events: auto; font-family: inherit; font-weight: 700; }
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; padding: 28px;
+  background: rgba(11, 79, 74, .86); color: var(--sand);
+}
+.overlay h3 { font-size: 2rem; }
+.overlay p { margin: 0 0 8px; max-width: 28ch; }
+
+footer { padding: 28px; text-align: center; direction: ltr; font-weight: 600; background: var(--sand); }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 88px; }
+  .hero-text p { margin-inline: auto; }
+  .arch { width: min(80%, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
