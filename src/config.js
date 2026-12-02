@@ -2,7 +2,7 @@
 export const SITE = {
   domain: 'qassim.study',
   title: 'قاعد زهقان مش عارف تعمل حاجة؟',
-  intro: 'طب خش اتفرج على الهطل ده',
+  intro: 'لقيتني قاعد زهقان قلت اعمل ويبسايت',
   // أول صورة بتظهر في أعلى الصفحة، والباقي في المعرض
   photos: [{ src: '/media/photo.jpg', alt: 'صورة شخصية', caption: '' }],
   videos: [{ src: '/media/video.mp4', poster: '/media/poster.jpg', title: 'الفيديو' }],
